@@ -62,7 +62,7 @@ static TokenType classify_identifier(const char *start, size_t length) {
   static const char *qualifiers[] = {"const", "volatile", "restrict"};
 
   static const char *storage_classes[] = {"static", "extern",  "register",
-                                          "auto",   "typedef", "_Thread_local"};
+                                          "auto",   "typedef", "inline"};
 
   for (size_t i = 0; i < sizeof(types) / sizeof(types[0]); i++) {
     if (strlen(types[i]) == length && strncmp(start, types[i], length) == 0) {

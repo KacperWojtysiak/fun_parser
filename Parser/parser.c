@@ -54,7 +54,8 @@ static int parser_parse_type(Parser *parser, char *buffer, size_t buffer_size) {
   buffer[0] = '\0';
 
   while (parser_is_type(parser) || parser_is_qualifier(parser) ||
-         parser->current.type == TOKEN_STORAGE_CLASS) {
+         parser->current.type == TOKEN_STORAGE_CLASS ||
+         parser_match(parser, "*")) {
 
     if (!parser_append(buffer, buffer_size, parser->current.start,
                        parser->current.length)) {
@@ -97,6 +98,10 @@ static int parser_parse_parameters(Parser *parser, Signature *signature) {
   }
 
   if (parser_match(parser, "void")) {
+    if (!parser_append(signature->value, sizeof(signature->value), "void", 4)) {
+      return 0;
+    }
+
     parser_advance(parser);
     return parser_expect(parser, ")");
   }
