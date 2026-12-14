@@ -6,13 +6,16 @@
 #include "parser.h"
 #include "printer.h"
 
-#define INPUT_FILE "input.c"
+int main(int argc, char *argv[]) {
+  if (argc != 2) {
+    fprintf(stderr, "Usage: %s <input_file>\n", argv[0]);
+    return EXIT_FAILURE;
+  }
 
-int main(void) {
-  FILE *file = fopen(INPUT_FILE, "r");
+  FILE *file = fopen(argv[1], "r");
 
   if (file == NULL) {
-    perror("Failed to open input.c");
+    perror("Failed to open input file");
     return EXIT_FAILURE;
   }
 
